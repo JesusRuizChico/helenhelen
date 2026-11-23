@@ -3,7 +3,7 @@ import { AngularFirestore, AngularFirestoreCollection, DocumentChangeAction } fr
 import { ITodo } from "../structures/todos";
 import * as firebase from 'firebase';
 import { Observable } from "rxjs";
-import { map } from "rxjs/operators";
+import { map, share } from "rxjs/operators";
 @Injectable()
 export class TodoService{
     private collection! : AngularFirestoreCollection<ITodo>;
@@ -15,7 +15,7 @@ export class TodoService{
     setCollection(listId : string){
         this.listId=listId;
         this.collection=this.afs.collection('lists').doc(listId).collection('todos', ref => ref.where('status', '==', 0));
-        this.ref = this.collection.snapshotChanges();
+        this.ref = this.collection.snapshotChanges().pipe(share());
     }
     getFromList(listId: string): Observable<ITodo[]>{
         if(!this.collection || this.listId != listId){

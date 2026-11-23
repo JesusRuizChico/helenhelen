@@ -9,6 +9,13 @@
     <input type="text" placeholder="Que vas hacer?" [(ngModel)]="todo.content" class="form-control" required min="3">
     <textarea placeholder="Informacion adicional (opcional)" [(ngModel)]="todo.description" class="form-control" ></textarea>
 
+
+<div class="date-time-picker">
+  <input type="text" placeholder="Fecha limite(opcional)" [owlDateTime]="dt" [owlDateTimeTrigger]="dt" [(ngModel)]="todo.deadline" class="form-control">
+  <owl-date-time #dt></owl-date-time>
+</div>
+
+
 <div class="top-space">
     <button type="button" class="btn blue light-text full-width" (click)="save()">
         <i class="fa fa-save"></i>

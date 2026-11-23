@@ -29,6 +29,7 @@ import { TodosCreatorComponent } from './todo/creator/todos.creator.component';
 import { TodoService } from './services/todos.service';
 import { TodoCardComponent } from './todo/card/todo.card.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { OwlDateTimeModule, OwlNativeDateTimeModule } from 'ng-pick-datetime';
 @NgModule({
   declarations: [
     AppComponent,
@@ -51,6 +52,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     AngularFirestoreModule,
     FormsModule,
     BrowserAnimationsModule,
+    OwlDateTimeModule,
+    OwlNativeDateTimeModule,
   ],
   providers: [AuthServices, AuthGuards, UserServices, ListService, TodoService],
   bootstrap: [AppComponent]

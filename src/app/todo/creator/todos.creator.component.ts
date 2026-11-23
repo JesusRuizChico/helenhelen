@@ -24,7 +24,22 @@ export class TodosCreatorComponent implements OnInit{
         
     }
     save(){
-        this.todoS.add(this.id,this.todo);
+        const todoToSave: ITodo = {
+            content: this.todo.content || '',
+            status: TStatus.Created
+        };
+        if (this.todo.description) {
+            todoToSave.description = this.todo.description;
+        }
+        if (this.todo.deadline) {
+            todoToSave.deadline = this.todo.deadline;
+        }
+
+        this.todoS.add(this.id, todoToSave).then(() => {
+            this.todo = { content: '', status: TStatus.Created };
+        }).catch(err => {
+            console.error('Error al guardar en Firestore:', err);
+        });
     }
     toggleForm(){
         this.formState = (this.formState === 'collapsed') ? 'expanded' : 'collapsed';
